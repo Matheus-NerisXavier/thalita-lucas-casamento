@@ -6,16 +6,29 @@ if(preview){document.querySelectorAll('.preview-note').forEach(e=>e.hidden=false
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gate=$('inviteGate');
 if(gate){
-  let opening=false,timer,launchTimer,closeTimer,opener;
   const enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite');
-  const reset=()=>{clearTimeout(timer);clearTimeout(launchTimer);clearTimeout(closeTimer);opening=false;gate.classList.remove('opening','opened','experience-closing');enter.hidden=true;card.setAttribute('aria-hidden','true');$('inviteHint').textContent=''};
-  const reveal=()=>{if(!gate.open)return;gate.classList.add('opened');card.removeAttribute('aria-hidden');enter.hidden=false;$('inviteHint').textContent='Convite aberto';};
-  const animate=()=>{if(opening||!gate.open||gate.classList.contains('experience-closing'))return;opening=true;gate.classList.add('opening');if(reducedMotion){reveal();return}timer=setTimeout(reveal,2900)};
-  const show=e=>{opener=e.currentTarget;reset();gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});if(reducedMotion)animate();else launchTimer=setTimeout(animate,650)};
-  const finish=()=>{clearTimeout(timer);clearTimeout(launchTimer);if(!gate.open||gate.classList.contains('experience-closing'))return;const done=()=>{document.body.classList.remove('invite-active');gate.close();reset();opener?.focus({preventScroll:true})};if(reducedMotion){done();return}gate.classList.add('experience-closing');closeTimer=setTimeout(done,280)};
-  enter.addEventListener('click',finish);close.addEventListener('click',finish);gate.addEventListener('cancel',e=>{e.preventDefault();finish()});gate.addEventListener('click',e=>{if(e.target===gate)finish()});
+  let opener, animationTimer, closingTimer;
+  const finish=()=>{
+    clearTimeout(animationTimer);
+    if(!gate.open||gate.classList.contains('viewer-closing'))return;
+    const done=()=>{gate.close();gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');document.body.classList.remove('invite-active');opener?.focus({preventScroll:true})};
+    if(reducedMotion){done();return}
+    gate.classList.add('viewer-closing');closingTimer=setTimeout(done,180);
+  };
+  const reveal=()=>{if(!gate.open||gate.classList.contains('viewer-closing'))return;gate.classList.add('viewer-opened');card.removeAttribute('aria-hidden')};
+  const show=e=>{
+    clearTimeout(animationTimer);clearTimeout(closingTimer);
+    opener=e.currentTarget;gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');card.setAttribute('aria-hidden','true');
+    gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});
+    if(reducedMotion){reveal();return}
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!gate.open||gate.classList.contains('viewer-closing'))return;gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,950)}));
+  };
+  enter.addEventListener('click',finish);close.addEventListener('click',finish);
+  gate.addEventListener('cancel',e=>{e.preventDefault();finish()});
+  gate.addEventListener('click',e=>{if(e.target===gate)finish()});
   $('viewInvitation').addEventListener('click',show);$('heroInvitation').addEventListener('click',show);
 }
+
 if(!reducedMotion&&'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:0.08});
   document.querySelectorAll('.story,.church-preview,.reception-preview,.closing,.ceremony-detail,.rsvp-card,.gift-intro').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)});

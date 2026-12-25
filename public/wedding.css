@@ -163,3 +163,35 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 .invitation-experience #enterWedding[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none}
 @keyframes invitation-under-cover{0%{opacity:1;transform:scale(.86)}45%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){.invitation-experience.opened .opened-card{opacity:1;transform:none}}
+
+/* Invitation viewer: a single paper-fold reveal, with the site still visible behind it. */
+.invite-viewer{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;color:var(--ink);width:min(92vw,430px);max-width:430px;height:fit-content;max-height:calc(100dvh - 20px);overflow:visible;box-shadow:none;border-radius:0}
+.invite-viewer::backdrop{background:#3d2b265c;backdrop-filter:blur(4px)}
+.invite-viewer-panel{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 21px 18px}
+.invite-viewer[open] .invite-viewer-panel{animation:viewer-in .25s ease-out both}
+.invite-viewer-close{position:absolute;top:3px;right:0;z-index:10;width:37px;height:37px;border:1px solid #e8d8cc;background:#fffaf3;color:var(--rose-dark);display:grid;place-items:center;line-height:1;font:26px/1 Arial,sans-serif;border-radius:50%;box-shadow:0 3px 12px #46332a20;cursor:pointer}
+.invite-viewer-close:hover{background:#f1dfd9}
+.invite-viewer-close:focus-visible,.invite-viewer-return:focus-visible{outline:2px solid var(--blue-dark);outline-offset:4px}
+.invite-viewer-book{position:relative;width:min(78vw,338px,48dvh);aspect-ratio:2/3;perspective:1500px;isolation:isolate}
+.invite-viewer-card{position:absolute;inset:0;display:flex;padding:7px;border-radius:48% 48% 2px 2px/24% 24% 2px 2px;overflow:hidden;box-shadow:0 12px 35px #3b29233d;background:linear-gradient(135deg,#d0dde8,#a4b7ce);container-type:inline-size}
+.invite-viewer-card::before{content:"";position:absolute;inset:0;background:url('assets/convite-sem-laco.webp') center/cover;mix-blend-mode:multiply;opacity:.38;pointer-events:none}
+.invite-viewer-paper{isolation:isolate;position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.7%;padding:7% 7% 6%;border-radius:48% 48% 2px 2px/24% 24% 2px 2px;background:linear-gradient(150deg,#fffdf7,#fbf3e9);border:1px solid #d8c7bb;text-align:center;color:var(--rose-dark)}
+.invite-viewer-monogram{font-size:10.8cqw;line-height:1}
+.invite-viewer-church{width:92%;height:34%;object-fit:contain;mix-blend-mode:multiply}
+.invite-viewer-names{font-size:14cqw;line-height:1.05;margin:0;white-space:nowrap;font-weight:400}
+.invite-viewer-text{font:5.15cqw/1.28 var(--serif);margin:0;max-width:100%}
+.invite-viewer-line{width:38%;height:1px;background:#c2988d}
+.invite-viewer-date{font:500 5.45cqw/1.2 var(--serif);margin:0}
+.invite-viewer-place{font:italic 5.5cqw/1.2 var(--serif);margin:0}
+.invite-viewer-cover{position:absolute;inset:0;z-index:2;transform-origin:50% 0;backface-visibility:hidden;pointer-events:none;box-shadow:0 12px 35px #3b29234a;overflow:hidden;border-radius:2px;background:#f6eee5}
+.invite-viewer-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.invite-viewer.viewer-opening .invite-viewer-cover{animation:viewer-fold .85s .08s cubic-bezier(.32,.08,.2,1) both}
+.invite-viewer.viewer-opened .invite-viewer-cover{visibility:hidden;opacity:0}
+.invite-viewer-return.button{background:var(--rose-dark);color:#fff9f2;border:1px solid var(--rose-dark);width:auto;min-width:190px;max-width:100%;min-height:43px;padding:10px 22px;font-size:.96rem;box-shadow:0 5px 15px #3e241e36;margin:0}
+.invite-viewer-return.button:hover{background:#94635e;color:white}
+.invite-viewer.viewer-closing .invite-viewer-panel{animation:viewer-out .18s ease-in both}
+@keyframes viewer-in{from{opacity:0;transform:translateY(5px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes viewer-fold{0%{transform:rotateX(0);opacity:1}65%{transform:rotateX(-72deg);opacity:1}100%{transform:rotateX(-108deg);opacity:0}}
+@keyframes viewer-out{to{opacity:0;transform:translateY(4px) scale(.985)}}
+@media(max-width:500px){.invite-viewer{width:94vw}.invite-viewer-panel{padding:14px 14px 16px;gap:12px}.invite-viewer-book{width:min(78vw,320px,49dvh)}.invite-viewer-close{right:0;top:3px;width:35px;height:35px}}
+@media(prefers-reduced-motion:reduce){.invite-viewer .invite-viewer-cover{display:none}.invite-viewer .invite-viewer-panel{animation:none!important}}
