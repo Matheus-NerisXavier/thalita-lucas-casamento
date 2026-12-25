@@ -19,11 +19,10 @@ if(gate){
   const show=e=>{
     clearTimeout(animationTimer);clearTimeout(closingTimer);
     opener=e.currentTarget;gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');card.setAttribute('aria-hidden','true');
-    gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});
-    if(reducedMotion){reveal();return}
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!gate.open||gate.classList.contains('viewer-closing'))return;gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,1350)}));
+    gate.classList.add('viewer-opening');gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});
+    animationTimer=setTimeout(reveal,reducedMotion?450:1450);
   };
-  gate.querySelector('.invite-viewer-cover')?.addEventListener('animationend',e=>{if(e.animationName==='viewer-fold'){clearTimeout(animationTimer);reveal()}});
+  gate.querySelector('.invite-viewer-cover')?.addEventListener('animationend',e=>{if(['viewer-fold','viewer-fold-touch','viewer-cover-fade'].includes(e.animationName)){clearTimeout(animationTimer);reveal()}});
   enter.addEventListener('click',finish);close.addEventListener('click',finish);
   gate.addEventListener('cancel',e=>{e.preventDefault();finish()});
   gate.addEventListener('click',e=>{if(e.target===gate)finish()});

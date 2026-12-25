@@ -198,3 +198,30 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 
 @media(max-height:580px){.invite-viewer{overflow:auto;max-height:calc(100dvh - 20px)}.invite-viewer-panel{padding-top:16px}.invite-viewer-book{width:min(78vw,300px,max(232px,48dvh))}}
 .invite-viewer-return.button{min-height:44px}
+
+/* Touch devices: simulate the hinged paper using a 2D fold for reliable mobile rendering. */
+@media(max-width:800px),(pointer:coarse){
+  .invite-viewer .invite-viewer-book{perspective:none}
+  .invite-viewer .invite-viewer-cover{backface-visibility:visible;-webkit-backface-visibility:visible;transform-origin:50% 0;-webkit-transform-origin:50% 0}
+  .invite-viewer.viewer-opening .invite-viewer-cover{animation:viewer-fold-touch .84s .38s cubic-bezier(.4,0,.2,1) both;-webkit-animation:viewer-fold-touch .84s .38s cubic-bezier(.4,0,.2,1) both}
+}
+@keyframes viewer-fold-touch{
+  0%{transform:scaleY(1);opacity:1;box-shadow:0 12px 35px #3b29234a}
+  45%{transform:scaleY(.74);opacity:1;box-shadow:0 8px 20px #3b292333}
+  80%{transform:scaleY(.22);opacity:1;box-shadow:0 4px 10px #3b29231c}
+  94%{transform:scaleY(.035);opacity:.92}
+  100%{transform:scaleY(.015);opacity:0;box-shadow:none}
+}
+@-webkit-keyframes viewer-fold-touch{
+  0%{-webkit-transform:scaleY(1);opacity:1}
+  45%{-webkit-transform:scaleY(.74);opacity:1}
+  80%{-webkit-transform:scaleY(.22);opacity:1}
+  94%{-webkit-transform:scaleY(.035);opacity:.92}
+  100%{-webkit-transform:scaleY(.015);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .invite-viewer .invite-viewer-cover{display:block;transform:none!important;backface-visibility:visible}
+  .invite-viewer.viewer-opening .invite-viewer-cover{animation:viewer-cover-fade .24s .12s ease both!important;-webkit-animation:viewer-cover-fade .24s .12s ease both!important}
+  .invite-viewer.viewer-opened .invite-viewer-cover{visibility:hidden}
+}
+@keyframes viewer-cover-fade{from{opacity:1}to{opacity:0}}
