@@ -6,13 +6,13 @@ if(preview){document.querySelectorAll('.preview-note').forEach(e=>e.hidden=false
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gate=$('inviteGate');
 if(gate){
-  let opening=false,timer,launchTimer,opener;
-  const cover=$('openInvite'),enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite');
-  const reset=()=>{clearTimeout(timer);clearTimeout(launchTimer);opening=false;gate.classList.remove('opening','opened');enter.hidden=true;card.setAttribute('aria-hidden','true');$('inviteKicker').textContent='Uma celebração do nosso amor';$('inviteHint').textContent='Abrindo o convite…'};
-  const reveal=()=>{gate.classList.add('opened');card.removeAttribute('aria-hidden');enter.hidden=false;$('inviteKicker').textContent='Com carinho, Thalita & Lucas';$('inviteHint').textContent='';};
-  const animate=()=>{if(opening||!gate.open)return;opening=true;gate.classList.add('opening');if(reducedMotion){reveal();return}timer=setTimeout(reveal,1400)};
-  const show=e=>{opener=e.currentTarget;reset();gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});if(reducedMotion)animate();else launchTimer=setTimeout(animate,220)};
-  const finish=()=>{clearTimeout(timer);clearTimeout(launchTimer);document.body.classList.remove('invite-active');if(gate.open)gate.close();opener?.focus({preventScroll:true})};
+  let opening=false,timer,launchTimer,closeTimer,opener;
+  const enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite');
+  const reset=()=>{clearTimeout(timer);clearTimeout(launchTimer);clearTimeout(closeTimer);opening=false;gate.classList.remove('opening','opened','experience-closing');enter.hidden=true;card.setAttribute('aria-hidden','true');$('inviteHint').textContent=''};
+  const reveal=()=>{if(!gate.open)return;gate.classList.add('opened');card.removeAttribute('aria-hidden');enter.hidden=false;$('inviteHint').textContent='Convite aberto';};
+  const animate=()=>{if(opening||!gate.open||gate.classList.contains('experience-closing'))return;opening=true;gate.classList.add('opening');if(reducedMotion){reveal();return}timer=setTimeout(reveal,2900)};
+  const show=e=>{opener=e.currentTarget;reset();gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});if(reducedMotion)animate();else launchTimer=setTimeout(animate,650)};
+  const finish=()=>{clearTimeout(timer);clearTimeout(launchTimer);if(!gate.open||gate.classList.contains('experience-closing'))return;const done=()=>{document.body.classList.remove('invite-active');gate.close();reset();opener?.focus({preventScroll:true})};if(reducedMotion){done();return}gate.classList.add('experience-closing');closeTimer=setTimeout(done,280)};
   enter.addEventListener('click',finish);close.addEventListener('click',finish);gate.addEventListener('cancel',e=>{e.preventDefault();finish()});gate.addEventListener('click',e=>{if(e.target===gate)finish()});
   $('viewInvitation').addEventListener('click',show);$('heroInvitation').addEventListener('click',show);
 }

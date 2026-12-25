@@ -118,3 +118,42 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 .invite-modal #enterWedding{min-width:165px;margin-top:2px}.invite-modal .invite-note{font: .84rem var(--sans);color:var(--rose-dark)}
 @keyframes invite-modal-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:500px){.invite-modal .invite-stage{padding:23px 12px 18px;gap:9px}.invite-modal .invite-title{font-size:3.3rem}.invite-modal .invite-book{width:min(70vw,310px,43dvh)}.invite-close{right:10px;top:10px;width:32px;height:32px}}
+
+/* An immersive, staged gatefold: no framed window, the stationery is the hero. */
+.invitation-experience{width:min(98vw,800px);max-width:800px;height:fit-content;max-height:calc(100dvh - 18px);overflow:visible;border:none;border-radius:0;box-shadow:none;background:transparent;color:var(--white)}
+.invitation-experience::backdrop{background:radial-gradient(ellipse at 50% 44%,#f9f0e5f5 0%,#e5d6c9f2 45%,#725d53ed 100%);backdrop-filter:blur(9px)}
+.invitation-experience .invite-stage{overflow:visible;padding:15px 12px 12px;background:none;gap:10px;min-height:0}
+.invitation-experience .invite-title{font-size:clamp(2.5rem,5.5vw,4rem);color:var(--rose-dark);text-shadow:0 1px 0 #fffcf3;margin:0}
+.invitation-experience .invite-close{position:fixed;top:18px;right:18px;width:42px;height:42px;background:#fffaf3e8;border:0;color:var(--rose-dark);box-shadow:0 4px 18px #3e261f22}
+.invitation-experience .invite-book{width:min(68vw,350px,49dvh);margin:5px auto 7px;perspective:1200px;isolation:auto}
+.invitation-experience .physical-cover{filter:none;transform-style:preserve-3d;overflow:visible}
+.invitation-experience .closed-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;box-shadow:0 15px 38px #4b322c45;z-index:4;border-radius:3px;pointer-events:none}
+.invitation-experience .door{background:none;box-shadow:none;overflow:visible;backface-visibility:visible;transform-style:preserve-3d;transition:none;will-change:transform,opacity}
+.invitation-experience .door-front,.invitation-experience .door-back{position:absolute;inset:0;background-image:url('assets/convite-sem-laco.webp');background-size:200% 100%;background-repeat:no-repeat;backface-visibility:hidden;box-shadow:0 6px 15px #3d292822}
+.invitation-experience .door-left .door-front{background-position:left center}.invitation-experience .door-right .door-front{background-position:right center}
+.invitation-experience .door-back{background-image:linear-gradient(105deg,#fffefa90,#edf0f690),url('assets/convite-sem-laco.webp');background-size:100% 100%,200% 100%;transform:rotateY(180deg)}
+.invitation-experience .door-left .door-back{background-position:center,right center}.invitation-experience .door-right .door-back{background-position:center,left center}
+.invitation-experience .ribbon-half{position:absolute;inset:0;background:url('assets/convite.webp') center/100% 100%;z-index:5;opacity:0;pointer-events:none}
+.invitation-experience .ribbon-left{clip-path:polygon(6% 50%,42% 51%,50% 54%,50% 58%,36% 65%,12% 79%,17% 67%,27% 59%,6% 57%)}
+.invitation-experience .ribbon-right{clip-path:polygon(50% 54%,67% 50%,93% 49.7%,93% 57.3%,72% 57.5%,77% 65%,83.5% 76%,61% 64%,50% 58%)}
+.invitation-experience .opened-card{inset:3% 3% 2%;transform:translateY(15px) scale(.82);opacity:0;transition:none;z-index:1;box-shadow:0 15px 38px #5b42382e;padding:7px}
+.invitation-experience.opening .closed-photo{animation:closed-photo-off .44s ease both}
+.invitation-experience.opening .ribbon-left{animation:release-left .90s cubic-bezier(.25,.6,.25,1) both}
+.invitation-experience.opening .ribbon-right{animation:release-right .90s cubic-bezier(.25,.6,.25,1) both}
+.invitation-experience.opening .door-left{animation:gatefold-left 1.85s .63s cubic-bezier(.28,.44,.16,1) both}
+.invitation-experience.opening .door-right{animation:gatefold-right 1.85s .63s cubic-bezier(.28,.44,.16,1) both}
+.invitation-experience.opening .opened-card{animation:invitation-rise 1.6s 1.20s cubic-bezier(.16,.82,.22,1) both}
+.invitation-experience.opened .opened-card{transform:scale(1.025);opacity:1}
+.invitation-experience .invite-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.invitation-experience #enterWedding{min-width:155px;margin:2px 0 0;background:#fff9ee;border-color:#d0ad9e;color:var(--rose-dark);box-shadow:0 5px 18px #49332e22}
+.invitation-experience #enterWedding:hover{background:#f3dfd6;color:var(--rose-dark)}
+.invitation-experience.experience-closing{animation:experience-out .28s ease both}
+@keyframes closed-photo-off{0%,12%{opacity:1}100%{opacity:0}}
+@keyframes release-left{0%{opacity:0;transform:none}13%{opacity:1;transform:none}60%{opacity:1;transform:translate(-35%,4%) rotate(-9deg)}100%{opacity:0;transform:translate(-67%,13%) rotate(-18deg)}}
+@keyframes release-right{0%{opacity:0;transform:none}13%{opacity:1;transform:none}60%{opacity:1;transform:translate(35%,5%) rotate(9deg)}100%{opacity:0;transform:translate(67%,13%) rotate(18deg)}}
+@keyframes gatefold-left{0%{transform:rotateY(0);opacity:1}40%{transform:rotateY(-75deg);opacity:1}75%{transform:rotateY(-165deg);opacity:1}100%{transform:rotateY(-177deg) translateX(10%);opacity:0}}
+@keyframes gatefold-right{0%{transform:rotateY(0);opacity:1}40%{transform:rotateY(75deg);opacity:1}75%{transform:rotateY(165deg);opacity:1}100%{transform:rotateY(177deg) translateX(-10%);opacity:0}}
+@keyframes invitation-rise{0%{opacity:0;transform:translateY(22px) scale(.75)}30%{opacity:1;transform:translateY(13px) scale(.88)}100%{opacity:1;transform:translateY(0) scale(1.025)}}
+@keyframes experience-out{to{opacity:0;transform:translateY(8px) scale(.96)}}
+@media(max-width:500px){.invitation-experience{overflow:visible}.invitation-experience .invite-stage{padding:14px 4px;gap:9px}.invitation-experience .invite-book{width:min(73vw,310px,48dvh)}.invitation-experience .invite-title{font-size:3.1rem}.invitation-experience .invite-close{top:12px;right:12px;width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.invitation-experience.opened .opened-card{opacity:1;transform:none}.invitation-experience.opened .physical-cover{visibility:hidden}}
