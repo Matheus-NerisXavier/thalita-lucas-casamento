@@ -86,3 +86,14 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 .physical-invite.opened .physical-cover{visibility:hidden;pointer-events:none}.physical-invite.opened .invite-note{display:none}
 .physical-invite.opened #enterWedding{animation:page-enter .45s ease both}
 @media(max-height:620px){.physical-invite .invite-stage{gap:6px;padding:10px}.physical-invite .invite-title{font-size:2.6rem}.invite-book{width:min(65vw,280px,48vh)}}
+/* Refined catalog controls: restrained lines, useful labels and responsive search. */
+.catalog-toolbar{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end;padding:18px 0;border-block:1px solid var(--line);margin:0 0 12px;text-align:left}
+.catalog-toolbar label{display:grid;gap:7px;min-width:0;font-size:.77rem;letter-spacing:.045em;color:var(--blue-dark);font-weight:500}
+.catalog-toolbar input,.catalog-toolbar select{min-height:48px;width:100%;border:1px solid #dcd0c6;background:#fffcf7;border-radius:6px;font-size:.94rem;color:var(--ink);letter-spacing:0}
+.catalog-toolbar select{padding-inline:13px;cursor:pointer}
+.catalog-toolbar input{padding-left:40px}
+.search-wrap{position:relative;display:block}.search-glass{width:13px;height:13px;position:absolute;left:16px;top:17px;border:1.6px solid var(--blue-dark);border-radius:50%;pointer-events:none}.search-glass:after{content:"";width:6px;height:1.6px;background:var(--blue-dark);position:absolute;right:-5px;bottom:-3px;transform:rotate(48deg)}
+.catalog-results{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;min-height:25px;color:#78645e;font-size:.85rem}.catalog-clear{border:0;background:none;color:var(--rose-dark);text-decoration:underline;text-underline-offset:3px;font-size:.85rem;padding:5px}
+@media(max-width:680px){.catalog-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:15px 0}.catalog-search{grid-column:1/-1}.catalog-toolbar label{font-size:.75rem}.catalog-toolbar input,.catalog-toolbar select{min-height:46px;font-size:.87rem}.catalog-toolbar select{padding-inline:9px}}
+
+.catalog-toolbar #giftFilters{display:block;width:100%}
