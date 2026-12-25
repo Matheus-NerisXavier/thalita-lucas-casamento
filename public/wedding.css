@@ -157,3 +157,9 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 @keyframes experience-out{to{opacity:0;transform:translateY(8px) scale(.96)}}
 @media(max-width:500px){.invitation-experience{overflow:visible}.invitation-experience .invite-stage{padding:14px 4px;gap:9px}.invitation-experience .invite-book{width:min(73vw,310px,48dvh)}.invitation-experience .invite-title{font-size:3.1rem}.invitation-experience .invite-close{top:12px;right:12px;width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.invitation-experience.opened .opened-card{opacity:1;transform:none}.invitation-experience.opened .physical-cover{visibility:hidden}}
+/* Keep the card visible beneath the opening paper; reserve the button's height. */
+.invitation-experience .opened-card{opacity:1;transform:scale(.86)}
+.invitation-experience.opening .opened-card{animation:invitation-under-cover 2s .65s cubic-bezier(.16,.82,.22,1) both}
+.invitation-experience #enterWedding[hidden]{display:inline-flex!important;visibility:hidden;pointer-events:none}
+@keyframes invitation-under-cover{0%{opacity:1;transform:scale(.86)}45%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.invitation-experience.opened .opened-card{opacity:1;transform:none}}
