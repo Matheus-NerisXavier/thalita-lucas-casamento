@@ -28,14 +28,14 @@ if(gate){
   const openCover=()=>{
     if(!gate.open||gate.classList.contains('viewer-opening')||gate.classList.contains('viewer-opened')||gate.classList.contains('viewer-closing'))return;
     gate.classList.add('viewer-opening');
-    animationTimer=setTimeout(reveal,reducedMotion?1850:4050);
+    animationTimer=setTimeout(reveal,reducedMotion?1850:6250);
   };
   const show=e=>{
     if(gate.open)return;
     opener=e.currentTarget;reset();
     gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});
     // Give the closed stationery time to enter the viewport before automatically untying.
-    startTimer=setTimeout(openCover,reducedMotion?220:650);
+    startTimer=setTimeout(openCover,reducedMotion?220:900);
   };
   card.addEventListener('animationend',e=>{if(e.target===card&&['invite-card-unfold','invite-card-gentle'].includes(e.animationName))reveal()});
   enter.addEventListener('click',finish);close.addEventListener('click',finish);
