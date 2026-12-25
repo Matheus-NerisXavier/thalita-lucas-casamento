@@ -19,38 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Preparar prévia sem backend
+      - name: Preparar prévia visual
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import shutil
-          out = Path('_site')
-          out.mkdir(exist_ok=True)
-          shutil.copytree('public/assets', out / 'assets', dirs_exist_ok=True)
-          shutil.copy('public/styles.css', out / 'styles.css')
-          html = Path('public/index.html').read_text()
-          html = html.replace('href="/', 'href="./').replace('src="/', 'src="./')
-          html = html.replace('src="./app.js"', 'src="./preview.js"')
-          html = html.replace('<body>', '<body><div style="padding:10px 16px;text-align:center;background:#e6edf6;color:#344b63;font:500 13px system-ui">Prévia do casamento · Sem envio de dados ou pagamentos</div>')
-          html = html.replace('<a href="./admin">Área dos noivos</a>', '<span>Área dos noivos em desenvolvimento</span>')
-          html = html.replace('Os presentes são simbólicos: o valor escolhido será enviado diretamente aos noivos por Pix.', 'A lista oficial será disponibilizada pelos noivos. Os itens abaixo são apenas exemplos visuais.')
-          html = html.replace('Confirme abaixo para que possamos preparar tudo com carinho.', 'Experimente o formulário de demonstração. Não informe dados reais.')
-          html = html.replace('Enviar confirmação</button>', 'Simular confirmação</button>')
-          (out / 'index.html').write_text(html)
-          js = Path('public/app.js').read_text().split("$('attendance').addEventListener")[0]
-          js += '''
-          $('attendance').addEventListener('change',()=>{$('guestsField').hidden=$('attendance').value==='no'});
-          $('rsvp').addEventListener('submit',e=>{e.preventDefault();$('rsvpStatus').textContent='Demonstração concluída! Nenhum dado foi enviado ou armazenado.'});
-          const list=$('giftList');list.textContent='';
-          for(const [title,description,value] of [['Jantar a dois','Uma noite especial para celebrar o amor.',15000],['Cota da lua de mel','Uma contribuição para novas memórias.',25000],['Um carinho para o novo lar','Um pequeno gesto para a nova etapa.',10000]]){
-            const card=document.createElement('article');card.className='gift-card';
-            for(const [tag,txt,cls] of [['div','♡','gift-symbol'],['h3',title,''],['p',description,''],['p',money(value),'lead']]){const el=document.createElement(tag);el.textContent=txt;el.className=cls;card.append(el)}
-            const b=document.createElement('button');b.className='button';b.textContent='Exemplo · Indisponível';b.disabled=true;card.append(b);list.append(card);
-          }
-          '''
-          (out / 'preview.js').write_text(js)
-          (out / '.nojekyll').touch()
-          PY
+          mkdir -p _site
+          cp -r public/assets _site/
+          cp public/index.html public/presenca.html public/presentes.html public/casamento.html public/wedding.css public/wedding.js _site/
+          for file in _site/*.html; do sed -i 's/<html lang="pt-BR">/<html lang="pt-BR" data-preview="true">/' "$file"; done
+          curl -fLsS --max-time 20 --retry 1 https://raw.githubusercontent.com/google/fonts/main/ofl/greatvibes/GreatVibes-Regular.ttf -o _site/assets/great-vibes.ttf || true
+          curl -fLsS --max-time 20 --retry 1 https://raw.githubusercontent.com/google/fonts/main/ofl/greatvibes/OFL.txt -o _site/assets/licenca-great-vibes.txt || true
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
