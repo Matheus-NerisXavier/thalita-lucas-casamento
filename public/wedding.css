@@ -97,3 +97,4 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 @media(max-width:680px){.catalog-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:15px 0}.catalog-search{grid-column:1/-1}.catalog-toolbar label{font-size:.75rem}.catalog-toolbar input,.catalog-toolbar select{min-height:46px;font-size:.87rem}.catalog-toolbar select{padding-inline:9px}}
 
 .catalog-toolbar #giftFilters{display:block;width:100%}
+.gift-art.has-photo.gift-photo-0{background-position:0% 0%}.gift-art.has-photo.gift-photo-1{background-position:50% 0%}.gift-art.has-photo.gift-photo-2{background-position:100% 0%}.gift-art.has-photo.gift-photo-3{background-position:0% 100%}.gift-art.has-photo.gift-photo-4{background-position:50% 100%}.gift-art.has-photo.gift-photo-5{background-position:100% 100%}
