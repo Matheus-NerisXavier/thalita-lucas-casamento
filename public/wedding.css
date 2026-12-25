@@ -67,3 +67,22 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 .venue-actions .button{margin:0}.venue-actions .text-link{font-size:.93rem}
 .rsvp-reception{font-family:var(--serif);color:var(--blue-dark);border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 @media(max-width:800px){.reception-preview{grid-template-columns:1fr;gap:28px}.reception-detail figure{order:-1}.reception-preview .reception-art{max-width:580px;margin:auto;width:100%}.venue-actions{gap:12px;flex-direction:column}}
+/* The actual stationery opens like a gatefold, revealing a readable invitation. */
+.physical-invite .invite-stage{gap:10px;padding:18px 16px;min-height:100%;overflow:hidden}
+.physical-invite .invite-title{font-size:clamp(2.8rem,6vw,4.2rem);margin:0;line-height:1.05}
+.physical-invite .invite-kicker{font-size:.7rem;margin:0}
+.physical-invite .invite-note{min-height:1.1em;font-size:1.05rem}
+.physical-invite .button{width:auto;min-height:43px;margin:0;padding:10px 30px}
+.invite-book{position:relative;width:min(72vw, 340px, 47vh);aspect-ratio:2/3;perspective:1400px;margin:5px auto;isolation:isolate}
+.physical-cover{position:absolute;inset:0;z-index:2;border:0;padding:0;background:none;box-shadow:none;border-radius:2px;transform-style:preserve-3d}
+.physical-cover:disabled{cursor:default;opacity:1}
+.door{position:absolute;inset-block:0;width:50%;background-image:url('assets/convite.webp');background-size:200% 100%;background-repeat:no-repeat;backface-visibility:hidden;transition:transform 1.08s cubic-bezier(.32,.04,.18,1),opacity .4s .7s;box-shadow:0 6px 16px #533d3020}
+.door-left{left:0;background-position:left center;transform-origin:left center}.door-right{right:0;background-position:right center;transform-origin:right center}
+.opened-card{position:absolute;inset:3% 3% 2%;background:var(--blue);padding:5px;border-radius:48% 48% 2px 2px / 25% 25% 2px 2px;box-shadow:0 8px 32px #725c4b33;transform:scale(.92);opacity:0;transition:opacity .65s .18s,transform .9s .22s;overflow:hidden;container-type:inline-size}
+.opened-card-paper{border:1px solid #cab4a6;border-radius:48% 48% 2px 2px / 24% 24% 2px 2px;background:var(--white);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5% 6%;gap:2.8%;text-align:center;color:var(--rose-dark)}
+.card-monogram{font-size:clamp(1.3rem,10cqw,2rem);line-height:1}.card-church{width:93%;height:32%;object-fit:contain;mix-blend-mode:multiply}
+.card-names{font-size:14cqw;line-height:1.1;white-space:nowrap}.card-copy{font-family:var(--serif);font-size:5.2cqw;line-height:1.27}.card-divider{width:40%;height:1px;background:#b78783}.card-date{font:500 5.7cqw/1.2 var(--serif)}.card-place{font:italic 5.8cqw/1.15 var(--serif)}
+.physical-invite.opening .door-left{transform:rotateY(-108deg);opacity:0}.physical-invite.opening .door-right{transform:rotateY(108deg);opacity:0}.physical-invite.opening .opened-card{opacity:1;transform:scale(1.03)}
+.physical-invite.opened .physical-cover{visibility:hidden;pointer-events:none}.physical-invite.opened .invite-note{display:none}
+.physical-invite.opened #enterWedding{animation:page-enter .45s ease both}
+@media(max-height:620px){.physical-invite .invite-stage{gap:6px;padding:10px}.physical-invite .invite-title{font-size:2.6rem}.invite-book{width:min(65vw,280px,48vh)}}
