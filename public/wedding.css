@@ -225,3 +225,24 @@ body.invite-active .hero-content>*{animation-play-state:paused}
   .invite-viewer.viewer-opened .invite-viewer-cover{visibility:hidden}
 }
 @keyframes viewer-cover-fade{from{opacity:1}to{opacity:0}}
+
+/* Two-step digital stationery: enlarge first, then intentionally open the paper. */
+.invite-viewer{width:min(94vw,480px);max-width:480px}
+.invite-viewer-panel{padding:16px 22px 18px;gap:16px}
+.invite-viewer[open] .invite-viewer-panel{animation:viewer-zoom-in .34s cubic-bezier(.22,.72,.28,1) both}
+.invite-viewer .invite-viewer-book{width:min(84vw,370px,max(244px,51dvh))}
+.invite-viewer .invite-viewer-cover{display:block;padding:0;border:0;width:100%;height:100%;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.invite-viewer-cover:focus-visible{outline:2px solid var(--rose-dark);outline-offset:5px}
+.invite-viewer.viewer-opening .invite-viewer-cover{pointer-events:none;animation-delay:.04s}
+.invite-viewer.viewer-opening .invite-viewer-card{animation:viewer-card-expand .84s .06s cubic-bezier(.25,.7,.2,1) both}
+.invite-viewer.viewer-opened .invite-viewer-cover{visibility:hidden;pointer-events:none}
+.invite-viewer-actions{display:flex;align-items:center;justify-content:center;min-height:46px;width:100%}
+.invite-viewer-open.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:min(100%,230px);font-weight:500}
+.invite-viewer-open.button:disabled{opacity:.8;cursor:default}
+.invite-open-chevron{font:500 1.25rem/1 var(--sans);margin-left:2px}
+@keyframes viewer-zoom-in{from{opacity:0;transform:translateY(10px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes viewer-card-expand{from{transform:scale(.94)}to{transform:scale(1)}}
+@media(max-width:800px),(pointer:coarse){.invite-viewer.viewer-opening .invite-viewer-cover{animation-delay:.04s;-webkit-animation-delay:.04s}}
+@media(max-width:500px){.invite-viewer{width:96vw}.invite-viewer-panel{padding:16px 12px 16px;gap:12px}.invite-viewer .invite-viewer-book{width:min(83vw,340px,max(240px,51dvh))}}
+@media(max-height:580px){.invite-viewer .invite-viewer-book{width:min(82vw,300px,max(225px,48dvh))}}
+@media(prefers-reduced-motion:reduce){.invite-viewer[open] .invite-viewer-panel,.invite-viewer.viewer-opening .invite-viewer-card{animation:none!important}.invite-viewer.viewer-opening .invite-viewer-cover{animation:viewer-cover-fade .24s ease both!important;-webkit-animation:viewer-cover-fade .24s ease both!important}}
