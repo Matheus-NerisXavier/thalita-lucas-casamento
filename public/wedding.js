@@ -6,13 +6,13 @@ if(preview){document.querySelectorAll('.preview-note').forEach(e=>e.hidden=false
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gate=$('inviteGate');
 if(gate){
-  const enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite'),cover=$('openInviteCover'),openAction=$('openInviteAction');
+  const enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite'),cover=$('openInviteCover'),openAction=$('openInviteAction'),actionLabel=$('inviteActionLabel');
   let opener, animationTimer, closingTimer;
   const reset=()=>{
     clearTimeout(animationTimer);clearTimeout(closingTimer);
     gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');
     card.setAttribute('aria-hidden','true');cover.disabled=false;cover.removeAttribute('aria-hidden');cover.setAttribute('aria-expanded','false');
-    openAction.hidden=false;openAction.disabled=false;openAction.setAttribute('aria-expanded','false');enter.hidden=true;
+    actionLabel.textContent='Desatar o laço';openAction.hidden=false;openAction.disabled=false;openAction.setAttribute('aria-expanded','false');enter.hidden=true;
   };
   const finish=()=>{
     clearTimeout(animationTimer);
@@ -29,13 +29,13 @@ if(gate){
   const openCover=()=>{
     if(!gate.open||gate.classList.contains('viewer-opening')||gate.classList.contains('viewer-opened')||gate.classList.contains('viewer-closing'))return;
     cover.disabled=true;openAction.disabled=true;cover.setAttribute('aria-expanded','true');openAction.setAttribute('aria-expanded','true');
-    gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,reducedMotion?450:1450);
+    actionLabel.textContent='Abrindo o convite…';gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,reducedMotion?300:3260);
   };
   const show=e=>{
     opener=e.currentTarget;reset();
     gate.showModal();document.body.classList.add('invite-active');openAction.focus({preventScroll:true});
   };
-  cover.addEventListener('animationend',e=>{if(['viewer-fold','viewer-fold-touch','viewer-cover-fade'].includes(e.animationName))reveal()});
+  cover.addEventListener('animationend',e=>{if(e.animationName==='invite-physical-reveal')reveal()});
   cover.addEventListener('click',openCover);openAction.addEventListener('click',openCover);
   enter.addEventListener('click',finish);close.addEventListener('click',finish);
   gate.addEventListener('cancel',e=>{e.preventDefault();finish()});

@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf4eb"><title>Nosso casamento | Thalita &amp; Lucas</title><link rel="preload" as="image" href="assets/convite.webp"><link rel="stylesheet" href="wedding.css?v=14"><script src="wedding.js?v=14" defer></script></head><body><dialog id="inviteGate" class="invite-viewer" aria-label="Convite de casamento de Thalita e Lucas">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf4eb"><title>Nosso casamento | Thalita &amp; Lucas</title><link rel="preload" as="image" href="assets/convite.webp"><link rel="preload" as="image" href="assets/convite-sem-laco.webp"><link rel="stylesheet" href="wedding.css?v=15"><script src="wedding.js?v=15" defer></script></head><body><dialog id="inviteGate" class="invite-viewer" aria-label="Convite de casamento de Thalita e Lucas">
   <div class="invite-viewer-panel">
     <button type="button" class="invite-viewer-close" id="closeInvite" aria-label="Fechar convite">×</button>
     <div class="invite-viewer-book">
@@ -13,10 +13,17 @@
           <p class="invite-viewer-place">Paróquia Santo Antônio</p>
         </div>
       </article>
-      <button type="button" class="invite-viewer-cover" id="openInviteCover" aria-label="Abrir convite" aria-controls="openedCard" aria-expanded="false"><img src="assets/convite.webp" alt=""></button>
+      <button type="button" class="invite-viewer-cover" id="openInviteCover" aria-label="Desatar o laço e abrir o convite" aria-controls="openedCard" aria-expanded="false">
+        <span class="invite-fold invite-fold-left" aria-hidden="true"></span>
+        <span class="invite-fold invite-fold-right" aria-hidden="true"></span>
+        <span class="invite-ribbon invite-ribbon-left" aria-hidden="true"></span>
+        <span class="invite-ribbon invite-ribbon-right" aria-hidden="true"></span>
+        <span class="invite-ribbon invite-ribbon-knot" aria-hidden="true"></span>
+        <img class="invite-closed-photo" src="assets/convite.webp" alt="">
+      </button>
     </div>
     <div class="invite-viewer-actions">
-      <button type="button" class="button invite-viewer-return invite-viewer-open" id="openInviteAction" aria-controls="openedCard" aria-expanded="false">Abrir convite <span aria-hidden="true" class="invite-open-chevron">↑</span></button>
+      <button type="button" class="button invite-viewer-return invite-viewer-open" id="openInviteAction" aria-controls="openedCard" aria-expanded="false"><span id="inviteActionLabel">Desatar o laço</span></button>
       <button type="button" class="button invite-viewer-return" id="enterWedding" hidden>Fechar e voltar ao site</button>
     </div>
   </div>
