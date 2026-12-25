@@ -6,37 +6,38 @@ if(preview){document.querySelectorAll('.preview-note').forEach(e=>e.hidden=false
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gate=$('inviteGate');
 if(gate){
-  const enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite'),cover=$('openInviteCover'),openAction=$('openInviteAction'),actionLabel=$('inviteActionLabel');
-  let opener, animationTimer, closingTimer;
+  const enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite'),status=$('inviteActionLabel');
+  let opener, startTimer, animationTimer, closingTimer;
+  const clearTimers=()=>{clearTimeout(startTimer);clearTimeout(animationTimer);clearTimeout(closingTimer)};
   const reset=()=>{
-    clearTimeout(animationTimer);clearTimeout(closingTimer);
-    gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');
-    card.setAttribute('aria-hidden','true');cover.disabled=false;cover.removeAttribute('aria-hidden');cover.setAttribute('aria-expanded','false');
-    actionLabel.textContent='Desatar o laço';openAction.hidden=false;openAction.disabled=false;openAction.setAttribute('aria-expanded','false');enter.hidden=true;
+    clearTimers();gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');
+    card.setAttribute('aria-hidden','true');status.hidden=false;enter.hidden=true;
   };
   const finish=()=>{
-    clearTimeout(animationTimer);
     if(!gate.open||gate.classList.contains('viewer-closing'))return;
+    clearTimers();
     const done=()=>{gate.close();reset();document.body.classList.remove('invite-active');opener?.focus({preventScroll:true})};
     if(reducedMotion){done();return}
     gate.classList.add('viewer-closing');closingTimer=setTimeout(done,180);
   };
   const reveal=()=>{
-    if(!gate.open||gate.classList.contains('viewer-closing')||gate.classList.contains('viewer-opened'))return;
-    clearTimeout(animationTimer);gate.classList.add('viewer-opened');card.removeAttribute('aria-hidden');
-    cover.setAttribute('aria-hidden','true');openAction.hidden=true;enter.hidden=false;enter.focus({preventScroll:true});
+    if(!gate.open||!gate.classList.contains('viewer-opening')||gate.classList.contains('viewer-closing'))return;
+    clearTimeout(animationTimer);gate.classList.add('viewer-opened');gate.classList.remove('viewer-opening');
+    card.removeAttribute('aria-hidden');status.hidden=true;enter.hidden=false;enter.focus({preventScroll:true});
   };
   const openCover=()=>{
     if(!gate.open||gate.classList.contains('viewer-opening')||gate.classList.contains('viewer-opened')||gate.classList.contains('viewer-closing'))return;
-    cover.disabled=true;openAction.disabled=true;cover.setAttribute('aria-expanded','true');openAction.setAttribute('aria-expanded','true');
-    actionLabel.textContent='Abrindo o convite…';gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,reducedMotion?300:3260);
+    gate.classList.add('viewer-opening');
+    animationTimer=setTimeout(reveal,reducedMotion?1850:4050);
   };
   const show=e=>{
+    if(gate.open)return;
     opener=e.currentTarget;reset();
-    gate.showModal();document.body.classList.add('invite-active');openAction.focus({preventScroll:true});
+    gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});
+    // Give the closed stationery time to enter the viewport before automatically untying.
+    startTimer=setTimeout(openCover,reducedMotion?220:650);
   };
-  cover.addEventListener('animationend',e=>{if(e.animationName==='invite-physical-reveal')reveal()});
-  cover.addEventListener('click',openCover);openAction.addEventListener('click',openCover);
+  card.addEventListener('animationend',e=>{if(e.target===card&&['invite-card-unfold','invite-card-gentle'].includes(e.animationName))reveal()});
   enter.addEventListener('click',finish);close.addEventListener('click',finish);
   gate.addEventListener('cancel',e=>{e.preventDefault();finish()});
   gate.addEventListener('click',e=>{if(e.target===gate)finish()});
