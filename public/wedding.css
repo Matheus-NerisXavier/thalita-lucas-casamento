@@ -98,3 +98,23 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 
 .catalog-toolbar #giftFilters{display:block;width:100%}
 .gift-art.has-photo.gift-photo-0{background-position:0% 0%}.gift-art.has-photo.gift-photo-1{background-position:50% 0%}.gift-art.has-photo.gift-photo-2{background-position:100% 0%}.gift-art.has-photo.gift-photo-3{background-position:0% 100%}.gift-art.has-photo.gift-photo-4{background-position:50% 100%}.gift-art.has-photo.gift-photo-5{background-position:100% 100%}
+/* Invitation opens directly from the site and closes back to the same scroll position. */
+.hero-invite-link{border:0;background:#fff8eddf;border-radius:30px;color:var(--rose-dark);padding:7px 19px;font:500 1rem var(--serif);box-shadow:0 3px 12px #6e424212;margin-top:12px;transition:background .2s,transform .2s}.hero-invite-link:hover{background:var(--white);transform:translateY(-2px)}
+.invite-modal{position:fixed;inset:0;margin:auto;width:min(94%,620px);height:auto;max-height:calc(100dvh - 24px);max-width:620px;overflow:auto;border:1px solid #dbc7b8;border-radius:14px;background:var(--paper) url('assets/jardim.webp') center/cover;box-shadow:0 28px 90px #33222550}
+.invite-modal::backdrop{background:#33282390;backdrop-filter:blur(5px)}
+.invite-modal[open]{animation:invite-modal-in .36s cubic-bezier(.2,.75,.2,1) both}
+.invite-modal .invite-stage{position:relative;overflow:hidden;min-height:0;padding:27px 18px 24px;gap:10px;background:radial-gradient(ellipse at center,#fffaf3fa 0%,#fffaf3ed 48%,#fffaf388 76%,#fffaf322 100%)}
+.invite-modal .invite-title{font-size:clamp(2.9rem,6vw,4.5rem)}
+.invite-close{position:absolute;right:14px;top:13px;border:1px solid #d9c4b8;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:#fffaf2e8;color:var(--rose-dark);font-size:1.65rem;line-height:1;z-index:8;transition:transform .2s}
+.invite-close:hover{transform:rotate(90deg)}
+.invite-modal .invite-book{width:min(67vw, 326px, 45dvh);margin:4px auto 7px;perspective:1600px}
+.invite-modal .physical-cover{filter:drop-shadow(0 8px 13px #503f3745);transform-style:preserve-3d}
+.invite-modal .door{transition:transform 1.3s cubic-bezier(.32,.04,.18,1),opacity .4s .95s}
+.invite-modal .opened-card{transform:translateY(12px) scale(.82);opacity:0;transition:opacity .65s .32s,transform 1.05s .25s cubic-bezier(.18,.7,.25,1.08);box-shadow:0 13px 28px #5848372c;background:linear-gradient(135deg,#becfe0,#9eafc7);padding:7px}
+.invite-modal.opening .opened-card{transform:translateY(0) scale(1.025);opacity:1}
+.invite-modal.opening .door-left{transform:rotateY(-125deg) translateX(-10%)}.invite-modal.opening .door-right{transform:rotateY(125deg) translateX(10%)}
+.invite-modal .card-monogram{font-size:11cqw}.invite-modal .card-church{height:34%}
+.invite-modal .card-names{font-size:14cqw}.invite-modal .opened-card-paper{border:1px solid #ab968c;background:linear-gradient(145deg,#fffdf7,#fff8ed)}
+.invite-modal #enterWedding{min-width:165px;margin-top:2px}.invite-modal .invite-note{font: .84rem var(--sans);color:var(--rose-dark)}
+@keyframes invite-modal-in{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:500px){.invite-modal .invite-stage{padding:23px 12px 18px;gap:9px}.invite-modal .invite-title{font-size:3.3rem}.invite-modal .invite-book{width:min(70vw,310px,43dvh)}.invite-close{right:10px;top:10px;width:32px;height:32px}}

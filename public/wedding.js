@@ -6,17 +6,15 @@ if(preview){document.querySelectorAll('.preview-note').forEach(e=>e.hidden=false
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gate=$('inviteGate');
 if(gate){
-  const sessionKey='tl-invite-open-v5';
-  let seen=false, opening=false, timer;try{seen=sessionStorage.getItem(sessionKey)==='1'}catch{}
-  const cover=$('openInvite'),action=$('openInviteAction'),enter=$('enterWedding'),card=$('openedCard'),skip=$('skipInvite');
-  const reset=()=>{clearTimeout(timer);opening=false;gate.classList.remove('opening','opened');cover.disabled=false;cover.removeAttribute('aria-hidden');action.hidden=false;action.disabled=false;action.textContent='Abrir convite ↓';enter.hidden=true;skip.hidden=false;card.setAttribute('aria-hidden','true');$('inviteKicker').textContent='Você recebeu um convite especial';$('inviteHint').textContent='29 de maio de 2027'};
-  const show=()=>{reset();if(!gate.open)gate.showModal();document.body.classList.add('invite-active')};
-  const finish=()=>{clearTimeout(timer);try{sessionStorage.setItem(sessionKey,'1')}catch{};document.body.classList.remove('invite-active');if(gate.open)gate.close();document.querySelector('.hero .button')?.focus({preventScroll:true})};
-  const reveal=()=>{gate.classList.add('opened');card.removeAttribute('aria-hidden');cover.setAttribute('aria-hidden','true');action.hidden=true;enter.hidden=false;skip.hidden=true;$('inviteKicker').textContent='É com alegria que convidamos você';$('inviteHint').textContent='';enter.focus({preventScroll:true})};
-  const open=()=>{if(opening)return;opening=true;gate.classList.add('opening');cover.disabled=true;action.disabled=true;action.textContent='Abrindo…';if(reducedMotion){reveal();return}timer=setTimeout(reveal,1100)};
-  if(!seen&&!location.hash)show();
-  cover.addEventListener('click',open);action.addEventListener('click',open);enter.addEventListener('click',finish);skip.addEventListener('click',finish);gate.addEventListener('cancel',e=>{e.preventDefault();finish()});
-  $('viewInvitation').addEventListener('click',()=>{action.textContent='Abrir convite ↓';show()});
+  let opening=false,timer,launchTimer,opener;
+  const cover=$('openInvite'),enter=$('enterWedding'),card=$('openedCard'),close=$('closeInvite');
+  const reset=()=>{clearTimeout(timer);clearTimeout(launchTimer);opening=false;gate.classList.remove('opening','opened');enter.hidden=true;card.setAttribute('aria-hidden','true');$('inviteKicker').textContent='Uma celebração do nosso amor';$('inviteHint').textContent='Abrindo o convite…'};
+  const reveal=()=>{gate.classList.add('opened');card.removeAttribute('aria-hidden');enter.hidden=false;$('inviteKicker').textContent='Com carinho, Thalita & Lucas';$('inviteHint').textContent='';};
+  const animate=()=>{if(opening||!gate.open)return;opening=true;gate.classList.add('opening');if(reducedMotion){reveal();return}timer=setTimeout(reveal,1400)};
+  const show=e=>{opener=e.currentTarget;reset();gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});if(reducedMotion)animate();else launchTimer=setTimeout(animate,220)};
+  const finish=()=>{clearTimeout(timer);clearTimeout(launchTimer);document.body.classList.remove('invite-active');if(gate.open)gate.close();opener?.focus({preventScroll:true})};
+  enter.addEventListener('click',finish);close.addEventListener('click',finish);gate.addEventListener('cancel',e=>{e.preventDefault();finish()});gate.addEventListener('click',e=>{if(e.target===gate)finish()});
+  $('viewInvitation').addEventListener('click',show);$('heroInvitation').addEventListener('click',show);
 }
 if(!reducedMotion&&'IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:0.08});
