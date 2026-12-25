@@ -361,16 +361,34 @@ body.invite-active .hero-content>*{animation-play-state:paused}
 .invite-viewer.viewer-opening .invite-viewer-card{animation:invite-card-unfold 2.4s 3.38s cubic-bezier(.22,.64,.18,1) both}
 .invite-viewer.viewer-opened .invite-viewer-cover{opacity:0;visibility:hidden}
 .invite-viewer.viewer-opened .invite-viewer-card{opacity:1;transform:scale(1.09)}
-/* Reduced-motion devices still show each step with a shorter, gentle reveal. */
+/* Reduced-motion devices show the same slow sequence with gentler movement. */
 @media(prefers-reduced-motion:reduce){
   .invite-viewer.viewer-opening .invite-viewer-cover{animation:none!important;opacity:1!important}
   .invite-viewer.viewer-opening .invite-closed-photo{animation:invite-photo-transition .12s ease both!important}
-  .invite-viewer.viewer-opening .invite-ribbon{animation:invite-gentle-ribbon .55s .12s ease both!important}
-  .invite-viewer.viewer-opening .invite-fold-left{animation:invite-gentle-left .55s .75s ease both!important}
-  .invite-viewer.viewer-opening .invite-fold-right{animation:invite-gentle-right .55s .80s ease both!important}
-  .invite-viewer.viewer-opening .invite-viewer-card{animation:invite-card-gentle .65s .75s ease both!important;opacity:0;transform:none}
+  .invite-viewer.viewer-opening .invite-ribbon{animation:invite-gentle-ribbon 2.8s .18s ease both!important}
+  .invite-viewer.viewer-opening .invite-fold-left{animation:invite-gentle-left 1.9s 3.65s ease both!important}
+  .invite-viewer.viewer-opening .invite-fold-right{animation:invite-gentle-right 1.9s 3.8s ease both!important}
+  .invite-viewer.viewer-opening .invite-viewer-card{animation:invite-card-gentle 2.45s 3.65s ease both!important;opacity:0;transform:none}
 }
 @keyframes invite-gentle-ribbon{0%{opacity:1}100%{opacity:0;transform:translateY(5%)}}
 @keyframes invite-gentle-left{0%{opacity:1;transform:none}100%{opacity:0;transform:scaleX(.85)}}
 @keyframes invite-gentle-right{0%{opacity:1;transform:none}100%{opacity:0;transform:scaleX(.85)}}
 @keyframes invite-card-gentle{0%{opacity:0}100%{opacity:1;transform:scale(1.09)}}
+
+
+/* Mobile: deliberately unhurried physical opening; no dependence on hover or 3D. */
+@media(max-width:800px),(pointer:coarse){
+  .invite-viewer.viewer-opening .invite-ribbon-knot{animation-duration:2.8s;animation-delay:.15s}
+  .invite-viewer.viewer-opening .invite-ribbon-left{animation-duration:3s;animation-delay:.22s}
+  .invite-viewer.viewer-opening .invite-ribbon-right{animation-duration:3s;animation-delay:.3s}
+  .invite-viewer.viewer-opening .invite-fold-left{animation-duration:2.05s;animation-delay:3.75s}
+  .invite-viewer.viewer-opening .invite-fold-right{animation-duration:2.05s;animation-delay:3.9s}
+  .invite-viewer.viewer-opening .invite-viewer-card{animation-duration:2.5s;animation-delay:3.75s}
+}
+@media(prefers-reduced-motion:reduce){
+  .invite-viewer.viewer-opening .invite-ribbon-left{animation:invite-gentle-ribbon-left 2.9s .2s ease both!important}
+  .invite-viewer.viewer-opening .invite-ribbon-right{animation:invite-gentle-ribbon-right 2.9s .27s ease both!important}
+  .invite-viewer.viewer-opening .invite-ribbon-knot{animation:invite-gentle-ribbon 2.6s .15s ease both!important}
+}
+@keyframes invite-gentle-ribbon-left{0%,15%{opacity:1;transform:none}55%{opacity:1;transform:translate(-3%,1%) scale(1,.92)}90%{opacity:.65;transform:translate(-9%,4%) scale(1,.8)}100%{opacity:0;transform:translate(-10%,5%) scale(1,.78)}}
+@keyframes invite-gentle-ribbon-right{0%,15%{opacity:1;transform:none}55%{opacity:1;transform:translate(3%,1%) scale(1,.92)}90%{opacity:.65;transform:translate(9%,4%) scale(1,.8)}100%{opacity:0;transform:translate(10%,5%) scale(1,.78)}}
