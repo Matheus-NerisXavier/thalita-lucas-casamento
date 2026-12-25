@@ -29,7 +29,7 @@ const body=async req=>{if(!req.headers['content-type']?.startsWith('application/
 const str=(x,max=200)=>typeof x==='string'?x.trim().slice(0,max):'';
 const fail=(m,status=400)=>{throw Object.assign(new Error(m),{status})};
 const gifts=()=>db.prepare(`SELECT g.*,g.quantity-COALESCE((SELECT count(*) FROM orders o WHERE o.gift_id=g.id AND o.status IN ('pending','paid')),0) AS available FROM gifts g ORDER BY rowid DESC`).all();
-const allowed=new Set(['/','/admin','/styles.css','/app.js','/admin.js','/assets/igreja.webp','/assets/convite.webp','/assets/jardim.webp','/assets/presentes.webp','/assets/serif.woff','/assets/serif-italic.woff','/assets/sans.woff','/assets/great-vibes.ttf','/index.html','/presenca.html','/presentes.html','/casamento.html','/wedding.css','/wedding.js']);
+const allowed=new Set(['/','/admin','/styles.css','/app.js','/admin.js','/assets/igreja.webp','/assets/convite.webp','/assets/jardim.webp','/assets/presentes.webp','/assets/recepcao.webp','/assets/serif.woff','/assets/serif-italic.woff','/assets/sans.woff','/assets/great-vibes.ttf','/index.html','/presenca.html','/presentes.html','/casamento.html','/wedding.css','/wedding.js']);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.woff':'font/woff','.ttf':'font/ttf'};
 const limiter=new Map();
 function limit(req,key,max){const id=(req.socket.remoteAddress||'local')+':'+key;const now=Date.now();const v=limiter.get(id)||{n:0,t:now};if(now-v.t>60000){v.n=0;v.t=now}v.n++;limiter.set(id,v);if(v.n>max)fail('Tente novamente em instantes.',429)}
