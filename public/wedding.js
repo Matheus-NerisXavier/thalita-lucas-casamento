@@ -21,8 +21,9 @@ if(gate){
     opener=e.currentTarget;gate.classList.remove('viewer-opening','viewer-opened','viewer-closing');card.setAttribute('aria-hidden','true');
     gate.showModal();document.body.classList.add('invite-active');close.focus({preventScroll:true});
     if(reducedMotion){reveal();return}
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!gate.open||gate.classList.contains('viewer-closing'))return;gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,950)}));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!gate.open||gate.classList.contains('viewer-closing'))return;gate.classList.add('viewer-opening');animationTimer=setTimeout(reveal,1350)}));
   };
+  gate.querySelector('.invite-viewer-cover')?.addEventListener('animationend',e=>{if(e.animationName==='viewer-fold'){clearTimeout(animationTimer);reveal()}});
   enter.addEventListener('click',finish);close.addEventListener('click',finish);
   gate.addEventListener('cancel',e=>{e.preventDefault();finish()});
   gate.addEventListener('click',e=>{if(e.target===gate)finish()});
